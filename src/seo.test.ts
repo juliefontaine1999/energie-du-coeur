@@ -96,6 +96,32 @@ describe('Forms markup', () => {
     })
 })
 
+describe('Images performance', () => {
+    // On lit le HTML source : les chemins <%= require(...) %> y sont encore visibles.
+    // Une balise <img> se termine au premier ">" qui n'appartient pas à un "%>".
+    const imgTags = rawHtml.match(/<img\b[\s\S]*?(?<!%)>/g) ?? []
+    const rasterImgTags = imgTags.filter(tag => /\.(?:jpe?g|png|webp)'\)/.test(tag))
+
+    it('serves every photo in WebP with explicit dimensions', () => {
+        expect(rasterImgTags.length).toBeGreaterThan(0)
+        rasterImgTags.forEach(tag => {
+            expect(tag).toMatch(/\.webp'\)/)
+            expect(tag).toMatch(/\swidth="\d+"/)
+            expect(tag).toMatch(/\sheight="\d+"/)
+        })
+    })
+
+    it('loads the profile picture (LCP) eagerly with high priority and the others lazily', () => {
+        const profile = rasterImgTags.find(tag => tag.includes('id="profilePicture"'))!
+        expect(profile).toContain('fetchpriority="high"')
+        expect(profile).not.toContain('loading="lazy"')
+
+        rasterImgTags.filter(tag => tag !== profile).forEach(tag => {
+            expect(tag).toContain('loading="lazy"')
+        })
+    })
+})
+
 describe('robots.txt & sitemap.xml', () => {
     it('references the sitemap and lists the canonical URL', () => {
         const robots = readFileSync(resolve(__dirname, 'public/robots.txt'), 'utf-8')

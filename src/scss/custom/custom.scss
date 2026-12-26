@@ -335,6 +335,7 @@ p {
 
         .prestation-card-img {
             width: 100%;
+            height: auto; // les attributs width/height du HTML ne servent qu'au ratio (évite le décalage au chargement)
             object-fit: cover;
         }
 

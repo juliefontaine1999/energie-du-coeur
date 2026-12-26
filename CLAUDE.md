@@ -85,7 +85,7 @@ PostCSS/autoprefixer : `postcss.config.js`, identique en dev et en prod ; naviga
 ## Performance (site léger)
 
 - Budget indicatif : JS < 30 kB gzip, CSS < 20 kB gzip, poids total page < 1 MB au premier chargement.
-- Images : exporter en **WebP/AVIF** (JPG en fallback via `<picture>`), dimensionnées à l'affichage réel, avec `width`/`height` (évite le CLS), `loading="lazy"` + `decoding="async"` sous la ligne de flottaison ; la photo de profil (LCP) en `fetchpriority="high"` sans lazy.
+- Images : les photos sont affichées en **WebP** (supporté par tous les navigateurs ciblés). Le JPG original reste dans `src/assets/images/` comme source ; `npm run images` (`scripts/optimize-images.mjs`, sharp, qualité 80) génère le `.webp` à côté — à relancer après tout ajout/remplacement de photo. Chaque `<img>` photo a `width`/`height` = dimensions réelles (évite le CLS, CSS en `height: auto`), `loading="lazy"` + `decoding="async"` sauf la photo de profil (LCP) en `fetchpriority="high"`. Le logo JPG reste utilisé pour `og:image` (meilleure compatibilité des réseaux sociaux). `src/seo.test.ts` vérifie ces règles.
 - Polices : WOFF2 seulement, `font-display: swap`, déclarées dans `src/scss/fonts.scss` avec `url(...)` (jamais `local(...)` pour un fichier du projet) et préchargées dans `src/index.html` (`<link rel="preload" as="font" crossorigin>`) ; toute nouvelle police suit le même schéma. Limiter les graisses.
 - Pas de bibliothèque lourde pour des besoins simples (carrousel, modale, menu sont faits maison).
 - Vérifier avec Lighthouse (objectif ≥ 95 sur Performance, Accessibilité, Bonnes pratiques, SEO).
@@ -96,13 +96,12 @@ PostCSS/autoprefixer : `postcss.config.js`, identique en dev et en prod ; naviga
 2. Entrée dans le JSON-LD `hasOfferCatalog` (nom, description, `price`, `priceCurrency`).
 3. Case à cocher dans `#services` du formulaire de rendez-vous + champ dans `AppointmentFormPayload` et `submitAppointmentRequestForm` (`src/js/forms.ts`).
 4. Backend : `ContactFormData`, `validateContactForm` (au moins une prestation), `sendOwnerEmail` (`mail-form-service/src/validation.ts`, `email.ts`) + tests.
-5. Image optimisée dans `src/assets/images/`.
+5. Photo JPG dans `src/assets/images/`, puis `npm run images` pour générer le WebP ; l'`<img>` pointe vers le `.webp` avec `width`/`height` et `loading="lazy"`.
 6. `npm test && npm run build` dans les deux projets (`src/seo.test.ts` vérifie que le JSON-LD suit les cartes).
 
 ## Dette connue (à corriger en priorité)
 
 - Hanken Grotesk n'existe qu'en Regular : les textes `.bold` / `font-weight: 600` sont en faux gras (synthétisé par le navigateur) → ajouter le fichier WOFF2 de la graisse utilisée (licence OFL) si le rendu ne convient pas.
-- Images JPG non optimisées, sans `width`/`height` ni lazy-loading.
 - `og:image` = logo carré 788×788 (carte Twitter `summary`) : créer une image de partage 1200×630 pour un meilleur aperçu sur les réseaux.
 - `<title>` (~83 caractères) tronqué par Google vers 60 ; `<h1>` « Bienvenue » sans mot-clé : à retravailler avec la cliente.
 - Failles `npm audit` dans l'outillage de dev/build uniquement (webpack-dev-server, svgo, html-webpack-plugin) : non livrées sur le site, à résorber via les montées de version majeures.

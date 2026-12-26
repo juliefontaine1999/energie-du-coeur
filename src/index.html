@@ -163,7 +163,8 @@
     <main>
         <section id="welcomeWrapper" class="flex justify-center" aria-labelledby="welcome-title">
             <div id="welcome" class="flex flex-column lg:flex-row flex-1 justify-center align-center gap-block">
-                <img id="profilePicture" src="<%= require('./assets/images/profile_picture.jpg') %>"
+                <img id="profilePicture" src="<%= require('./assets/images/profile_picture.webp') %>"
+                    width="600" height="800" fetchpriority="high"
                     alt="Portrait de Julie Fontaine, praticienne en soins énergétiques à Villarimboud">
 
                 <div id="welcomeText" class="flex flex-column align-center gap-block">
@@ -200,7 +201,8 @@
                             <div class="carousel-track">
                                 <article class="prestation-card gap-4">
                                     <img class="prestation-card-img"
-                                        src="<%= require('./assets/images/SoinsEnergetiques.jpg') %>"
+                                        src="<%= require('./assets/images/SoinsEnergetiques.webp') %>"
+                                        width="480" height="493" loading="lazy" decoding="async"
                                         alt="Séance de soins énergétiques">
 
                                     <h3 class="prestation-card-title px-5">Soins énergétiques</h3>
@@ -229,7 +231,8 @@
 
                                 <article class="prestation-card gap-4">
                                     <img class="prestation-card-img"
-                                        src="<%= require('./assets/images/SoinsEnergetiquesAccompagnement.jpg') %>"
+                                        src="<%= require('./assets/images/SoinsEnergetiquesAccompagnement.webp') %>"
+                                        width="600" height="616" loading="lazy" decoding="async"
                                         alt="Séance de soins énergétiques avec accompagnement">
 
                                     <h3 class="prestation-card-title px-5">Soins énergétiques & accompagnement</h3>
@@ -257,7 +260,8 @@
 
                                 <article class="prestation-card gap-4">
                                     <img class="prestation-card-img"
-                                        src="<%= require('./assets/images/Tiragesdecartes.jpg') %>"
+                                        src="<%= require('./assets/images/Tiragesdecartes.webp') %>"
+                                        width="480" height="493" loading="lazy" decoding="async"
                                         alt="Tirage de cartes">
 
                                     <h3 class="prestation-card-title px-5">Tirages de cartes</h3>
@@ -281,7 +285,8 @@
 
                                 <article class="prestation-card gap-4">
                                     <img class="prestation-card-img"
-                                        src="<%= require('./assets/images/numerologie.jpg') %>"
+                                        src="<%= require('./assets/images/numerologie.webp') %>"
+                                        width="480" height="493" loading="lazy" decoding="async"
                                         alt="Numérologie personnalisée">
 
                                     <h3 class="prestation-card-title px-5">Numérologie</h3>
@@ -309,7 +314,8 @@
 
                                 <article class="prestation-card gap-4">
                                     <img class="prestation-card-img"
-                                        src="<%= require('./assets/images/SoinsADistance.jpg') %>"
+                                        src="<%= require('./assets/images/SoinsADistance.webp') %>"
+                                        width="480" height="493" loading="lazy" decoding="async"
                                         alt="Soin énergétique à distance">
 
                                     <h3 class="prestation-card-title px-5">Soins à distance</h3>
