@@ -1,0 +1,77 @@
+import { describe, it, expect, beforeAll } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+// Garde-fous SEO : le <head>, le JSON-LD et le contenu visible doivent rester cohérents.
+const rawHtml = readFileSync(resolve(__dirname, 'index.html'), 'utf-8')
+// Les expressions html-webpack-plugin (<%= require(...) %>) sont remplacées par un chemin factice.
+const html = rawHtml.replace(/<%=[\s\S]*?%>/g, 'images/placeholder.jpg')
+
+let doc: Document
+let jsonLd: Record<string, any>
+
+beforeAll(() => {
+    doc = new DOMParser().parseFromString(html, 'text/html')
+    const script = doc.querySelector('script[type="application/ld+json"]')
+    jsonLd = JSON.parse(script!.textContent!)
+})
+
+const meta = (selector: string) => doc.querySelector(selector)?.getAttribute('content')
+
+describe('SEO', () => {
+    it('has a valid LocalBusiness JSON-LD without a phone number', () => {
+        expect(jsonLd['@type']).toBe('LocalBusiness')
+        expect(jsonLd).not.toHaveProperty('telephone')
+        expect(jsonLd.address).toMatchObject({ addressLocality: 'Villarimboud', postalCode: '1691', addressCountry: 'CH' })
+    })
+
+    it('uses the same canonical URL everywhere', () => {
+        const canonical = doc.querySelector('link[rel="canonical"]')!.getAttribute('href')
+        expect(canonical).toBe('https://www.energie-du-coeur.ch/')
+        expect(meta('meta[property="og:url"]')).toBe(canonical)
+        expect(meta('meta[name="twitter:url"]')).toBe(canonical)
+        expect(jsonLd.url).toBe(canonical)
+    })
+
+    it('lists in the JSON-LD the same services and prices as the visible cards', () => {
+        const cards = Array.from(doc.querySelectorAll('.prestation-card'))
+        const offers = jsonLd.hasOfferCatalog.itemListElement as Array<{ price: string }>
+        expect(offers).toHaveLength(cards.length)
+
+        const visiblePrices = cards.map(card => card.querySelector('.original-price')!.textContent!.trim())
+        offers.forEach(offer => {
+            expect(visiblePrices.some(price => price.startsWith(`CHF ${offer.price}.-`))).toBe(true)
+        })
+    })
+
+    it('shows the same address in the privacy policy', () => {
+        expect(doc.querySelector('#privacyModalOverlay address')!.textContent).toContain('1691 Villarimboud')
+    })
+
+    it('has essential meta tags and no obsolete ones', () => {
+        expect(doc.documentElement.getAttribute('lang')).toBe('fr-CH')
+        expect(doc.querySelector('title')!.textContent!.length).toBeGreaterThan(10)
+        const description = meta('meta[name="description"]')!
+        expect(description.length).toBeGreaterThan(50)
+        expect(description.length).toBeLessThanOrEqual(160)
+        expect(doc.querySelector('meta[name="keywords"]')).toBeNull()
+        expect(doc.querySelector('meta[http-equiv="X-UA-Compatible"]')).toBeNull()
+    })
+
+    it('has exactly one h1 and an alt attribute on every image', () => {
+        expect(doc.querySelectorAll('h1')).toHaveLength(1)
+        doc.querySelectorAll('img').forEach(img => {
+            expect(img.hasAttribute('alt')).toBe(true)
+        })
+    })
+})
+
+describe('robots.txt & sitemap.xml', () => {
+    it('references the sitemap and lists the canonical URL', () => {
+        const robots = readFileSync(resolve(__dirname, 'public/robots.txt'), 'utf-8')
+        expect(robots).toContain('Sitemap: https://www.energie-du-coeur.ch/sitemap.xml')
+
+        const sitemap = readFileSync(resolve(__dirname, 'public/sitemap.xml'), 'utf-8')
+        expect(sitemap).toContain('<loc>https://www.energie-du-coeur.ch/</loc>')
+    })
+})

@@ -56,9 +56,12 @@ PostCSS/autoprefixer : `postcss.config.js`, identique en dev et en prod ; naviga
 - `<title>` ≤ ~60 caractères et `meta description` ≤ ~155 caractères, contenant prestations + localité.
 - Garder **synchronisés** : `title`, `meta description`, Open Graph, Twitter Card, `canonical` et le **JSON-LD `LocalBusiness`** (nom, adresse, prestations, prix). Toute modification de prestation/prix se reporte aussi dans le JSON-LD.
 - Chaque image a un `alt` descriptif en français (ou `alt=""` + `aria-hidden="true"` si décorative).
-- Fournir et maintenir `robots.txt` et `sitemap.xml` copiés dans `dist/` (actuellement absents).
-- `og:image` doit être une URL absolue d'une image ≥ 1200×630.
-- Ne pas réintroduire de balises obsolètes (`meta keywords`, `X-UA-Compatible`) — à supprimer.
+- `robots.txt` et `sitemap.xml` vivent dans `src/public/` (copiés à la racine de `dist/` par `copy-webpack-plugin`) ; mettre à jour `<lastmod>` du sitemap lors d'un changement de contenu notable.
+- URL canonique unique : `https://www.energie-du-coeur.ch/` (avec `/` final) pour `canonical`, `og:url`, `twitter:url`, JSON-LD et sitemap.
+- **Aucun numéro de téléphone** sur le site ni dans le JSON-LD (choix de la cliente : éviter le spam). Adresse publique : 1691 Villarimboud.
+- `og:image` : URL absolue + `og:image:width/height/alt` à jour.
+- Ne pas réintroduire de balises obsolètes (`meta keywords`, `X-UA-Compatible`).
+- `src/seo.test.ts` vérifie ces règles (JSON-LD valide, prix identiques aux cartes, URL canonique, adresse, meta) : le garder vert.
 
 ## Sécurité
 
@@ -93,12 +96,13 @@ PostCSS/autoprefixer : `postcss.config.js`, identique en dev et en prod ; naviga
 3. Case à cocher dans `#services` du formulaire de rendez-vous + champ dans `AppointmentFormPayload` et `submitAppointmentRequestForm` (`src/js/forms.ts`).
 4. Backend : `ContactFormData`, `validateContactForm` (au moins une prestation), `sendOwnerEmail` (`mail-form-service/src/validation.ts`, `email.ts`) + tests.
 5. Image optimisée dans `src/assets/images/`.
-6. `npm run test:unit && npm run build` (front) et `npm test && npm run build` (backend).
+6. `npm test && npm run build` dans les deux projets (`src/seo.test.ts` vérifie que le JSON-LD suit les cartes).
 
 ## Dette connue (à corriger en priorité)
 
 - Hanken Grotesk n'existe qu'en Regular : les textes `.bold` / `font-weight: 600` sont en faux gras (synthétisé par le navigateur) → ajouter le fichier WOFF2 de la graisse utilisée (licence OFL) si le rendu ne convient pas.
 - Champs email en `type="text"`, pas d'`autocomplete`.
-- JSON-LD : `"telephone": ""` vide (supprimer ou renseigner) ; adresse incohérente avec la politique de confidentialité (Villarimboud 1691 vs Romont 1680).
-- Images JPG non optimisées, sans `width`/`height` ni lazy-loading ; pas de `robots.txt` ni de `sitemap.xml`.
+- Images JPG non optimisées, sans `width`/`height` ni lazy-loading.
+- `og:image` = logo carré 788×788 (carte Twitter `summary`) : créer une image de partage 1200×630 pour un meilleur aperçu sur les réseaux.
+- `<title>` (~83 caractères) tronqué par Google vers 60 ; `<h1>` « Bienvenue » sans mot-clé : à retravailler avec la cliente.
 - Failles `npm audit` dans l'outillage de dev/build uniquement (webpack-dev-server, svgo, html-webpack-plugin) : non livrées sur le site, à résorber via les montées de version majeures.
