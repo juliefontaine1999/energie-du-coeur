@@ -1,4 +1,5 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin')
+const CopyWebpackPlugin = require('copy-webpack-plugin')
 
 module.exports = {
     entry: './src/js/main.ts',
@@ -11,6 +12,10 @@ module.exports = {
             minify: {
                 removeRedundantAttributes: false
             }
+        }),
+        // Fichiers servis tels quels à la racine du site (robots.txt, sitemap.xml…).
+        new CopyWebpackPlugin({
+            patterns: [{ from: 'src/public', to: '.' }]
         })
     ],
     module: {

@@ -1,36 +1,42 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr-CH">
 
 <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-elem 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://server.energie-du-coeur.ch;">
+        content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; style-src-elem 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://server.energie-du-coeur.ch https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
         content="Soins énergétiques, numérologie et tirages de cartes à Villarimboud. Julie Fontaine vous accompagne avec douceur pour retrouver équilibre, clarté et sérénité.">
-    <meta name="keywords"
-        content="Soins énergétiques, numérologie, tirage de cartes, Villarimboud, thérapie, bien-être, reiki, magnétisme, Julie Fontaine, sérénité">
     <meta name="author" content="Julie Fontaine">
     <meta name="robots" content="index, follow">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <title>Énergie du Cœur | Soins énergétiques, Numérologie & Tirages de cartes - Villarimboud</title>
 
+    <link rel="preload" href="<%= require('./assets/fonts/HankenGrotesk-Regular.woff2') %>" as="font"
+        type="font/woff2" crossorigin>
+    <link rel="preload" href="<%= require('./assets/fonts/RoslindaleDisplayNarrow-Light.woff2') %>" as="font"
+        type="font/woff2" crossorigin>
+
     <link rel="icon" type="image/x-icon" href="<%= require('./assets/images/favicon.ico') %>">
-    <link rel="canonical" href="https://www.energie-du-coeur.ch">
+    <link rel="canonical" href="https://www.energie-du-coeur.ch/">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.energie-du-coeur.ch">
+    <meta property="og:url" content="https://www.energie-du-coeur.ch/">
     <meta property="og:title" content="Énergie du Cœur | Soins énergétiques, Numérologie & Tirages de cartes">
     <meta property="og:description"
         content="Soins énergétiques, numérologie et tirages de cartes à Villarimboud. Julie Fontaine vous accompagne avec douceur pour retrouver équilibre, clarté et sérénité.">
     <meta property="og:image"
         content="https://www.energie-du-coeur.ch/<%= require('./assets/images/energie-du-coeur-logo.jpg') %>">
+    <meta property="og:image:width" content="788">
+    <meta property="og:image:height" content="788">
+    <meta property="og:image:alt" content="Logo Énergie du Cœur">
     <meta property="og:locale" content="fr_CH">
     <meta property="og:site_name" content="Énergie du Cœur">
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://www.energie-du-coeur.ch">
+    <!-- Image carrée (788×788) : carte "summary" (une image 1200×630 permettrait "summary_large_image"). -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://www.energie-du-coeur.ch/">
     <meta name="twitter:title" content="Énergie du Cœur | Soins énergétiques, Numérologie & Tirages de cartes">
     <meta name="twitter:description"
         content="Soins énergétiques, numérologie et tirages de cartes à Villarimboud. Julie Fontaine vous accompagne avec douceur pour retrouver équilibre, clarté et sérénité.">
@@ -46,8 +52,8 @@
         "@type": "LocalBusiness",
         "name": "Énergie du Cœur",
         "description": "Soins énergétiques, numérologie et tirages de cartes à Villarimboud. Julie Fontaine vous accompagne avec douceur pour retrouver équilibre, clarté et sérénité.",
-        "url": "https://www.energie-du-coeur.ch",
-        "telephone": "",
+        "@id": "https://www.energie-du-coeur.ch/#business",
+        "url": "https://www.energie-du-coeur.ch/",
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "Villarimboud",
@@ -60,7 +66,7 @@
             "longitude": "6.9629827"
         },
         "openingHours": "Mo-Fr 09:00-18:00",
-        "priceRange": "$$",
+        "priceRange": "CHF 60 - 150",
         "image": "https://www.energie-du-coeur.ch/<%= require('./assets/images/energie-du-coeur-logo.jpg') %>",
         "sameAs": [
             "https://www.instagram.com/energie.du.coeur/",
@@ -157,7 +163,8 @@
     <main>
         <section id="welcomeWrapper" class="flex justify-center" aria-labelledby="welcome-title">
             <div id="welcome" class="flex flex-column lg:flex-row flex-1 justify-center align-center gap-block">
-                <img id="profilePicture" src="<%= require('./assets/images/profile_picture.jpg') %>"
+                <img id="profilePicture" src="<%= require('./assets/images/profile_picture.webp') %>"
+                    width="600" height="800" fetchpriority="high"
                     alt="Portrait de Julie Fontaine, praticienne en soins énergétiques à Villarimboud">
 
                 <div id="welcomeText" class="flex flex-column align-center gap-block">
@@ -176,7 +183,7 @@
                             sereinement, avec authenticité et respect.
                         </p>
                     </div>
-                    <a href="https://share.google/cphpNYLjFwctUgCY6" target="_blank"
+                    <a href="https://share.google/cphpNYLjFwctUgCY6" target="_blank" rel="noopener noreferrer"
                         class="flex justify-center align-center gap-3 pt-3">
                         <img src="<%= require('./assets/images/localisation icon.svg') %>" alt="" aria-hidden="true">
                         <div id="locationText">1691 Villarimboud</div>
@@ -194,7 +201,8 @@
                             <div class="carousel-track">
                                 <article class="prestation-card gap-4">
                                     <img class="prestation-card-img"
-                                        src="<%= require('./assets/images/SoinsEnergetiques.jpg') %>"
+                                        src="<%= require('./assets/images/SoinsEnergetiques.webp') %>"
+                                        width="480" height="493" loading="lazy" decoding="async"
                                         alt="Séance de soins énergétiques">
 
                                     <h3 class="prestation-card-title px-5">Soins énergétiques</h3>
@@ -223,7 +231,8 @@
 
                                 <article class="prestation-card gap-4">
                                     <img class="prestation-card-img"
-                                        src="<%= require('./assets/images/SoinsEnergetiquesAccompagnement.jpg') %>"
+                                        src="<%= require('./assets/images/SoinsEnergetiquesAccompagnement.webp') %>"
+                                        width="600" height="616" loading="lazy" decoding="async"
                                         alt="Séance de soins énergétiques avec accompagnement">
 
                                     <h3 class="prestation-card-title px-5">Soins énergétiques & accompagnement</h3>
@@ -251,7 +260,8 @@
 
                                 <article class="prestation-card gap-4">
                                     <img class="prestation-card-img"
-                                        src="<%= require('./assets/images/Tiragesdecartes.jpg') %>"
+                                        src="<%= require('./assets/images/Tiragesdecartes.webp') %>"
+                                        width="480" height="493" loading="lazy" decoding="async"
                                         alt="Tirage de cartes">
 
                                     <h3 class="prestation-card-title px-5">Tirages de cartes</h3>
@@ -275,7 +285,8 @@
 
                                 <article class="prestation-card gap-4">
                                     <img class="prestation-card-img"
-                                        src="<%= require('./assets/images/numerologie.jpg') %>"
+                                        src="<%= require('./assets/images/numerologie.webp') %>"
+                                        width="480" height="493" loading="lazy" decoding="async"
                                         alt="Numérologie personnalisée">
 
                                     <h3 class="prestation-card-title px-5">Numérologie</h3>
@@ -303,7 +314,8 @@
 
                                 <article class="prestation-card gap-4">
                                     <img class="prestation-card-img"
-                                        src="<%= require('./assets/images/SoinsADistance.jpg') %>"
+                                        src="<%= require('./assets/images/SoinsADistance.webp') %>"
+                                        width="480" height="493" loading="lazy" decoding="async"
                                         alt="Soin énergétique à distance">
 
                                     <h3 class="prestation-card-title px-5">Soins à distance</h3>
@@ -403,18 +415,20 @@
                             Réserver par e-mail
                         </h3>
 
-                        <form id="appointmentForm" class="form-fields grid gap-comp"
+                        <form id="appointmentForm" class="form-fields grid gap-comp" novalidate
                             aria-label="Formulaire de réservation par e-mail">
                             <div class="input-float-label col-12 lg:col-6">
-                                <input type="text" id="firstname" name="firstname" class="input-text" required>
+                                <input type="text" id="firstname" name="firstname" class="input-text" autocomplete="given-name"
+                                    maxlength="100" placeholder=" " required>
                                 <label for="firstname" class="float-label">Prénom</label>
                             </div>
                             <div class="input-float-label col-12 lg:col-6">
-                                <input type="text" id="lastname" name="lastname" class="input-text" required>
+                                <input type="text" id="lastname" name="lastname" class="input-text" autocomplete="family-name"
+                                    maxlength="100" placeholder=" " required>
                                 <label for="lastname" class="float-label">Nom</label>
                             </div>
 
-                            <fieldset id="services" class="col-12 grid gap-3" style="border: none; padding: 0;">
+                            <fieldset id="services" class="col-12 grid gap-3">
                                 <legend class="sr-only checkboxes-main-label">Types de prestations souhaitées</legend>
                                 <div class="col-12 lg:col-6 flex align-center gap-2">
                                     <input type="checkbox" id="energeticCareChbx" name="energeticCareChbx"
@@ -446,13 +460,14 @@
                             </fieldset>
 
                             <div class="input-float-label col-12">
-                                <input type="text" id="mail" name="mail" class="input-text" required>
+                                <input type="email" id="mail" name="mail" class="input-text" autocomplete="email"
+                                    maxlength="100" placeholder=" " required>
                                 <label for="mail" class="float-label">Adresse e-mail</label>
                             </div>
 
                             <div class="input-float-label col-12">
                                 <textarea id="message" name="message" rows="10" class="input-textarea"
-                                    required></textarea>
+                                    maxlength="2000" placeholder=" " required></textarea>
                                 <label for="message" class="float-label">Votre message</label>
                             </div>
 
@@ -494,30 +509,34 @@
                         </p>
                     </div>
                     <div class="flex-1 flex flex-column gap-comp">
-                        <form id="giftCardForm" class="form-fields grid gap-comp"
+                        <form id="giftCardForm" class="form-fields grid gap-comp" novalidate
                             aria-label="Formulaire de commande de bon cadeau">
                             <div class="input-float-label col-12 md:col-6">
-                                <input type="text" id="gc-firstname" name="firstname" class="input-text" required>
+                                <input type="text" id="gc-firstname" name="firstname" class="input-text"
+                                    autocomplete="given-name" maxlength="100" placeholder=" " required>
                                 <label for="gc-firstname" class="float-label">Prénom</label>
                             </div>
                             <div class="input-float-label col-12 md:col-6">
-                                <input type="text" id="gc-lastname" name="lastname" class="input-text" required>
+                                <input type="text" id="gc-lastname" name="lastname" class="input-text"
+                                    autocomplete="family-name" maxlength="100" placeholder=" " required>
                                 <label for="gc-lastname" class="float-label">Nom</label>
                             </div>
 
                             <div class="input-float-label col-12">
-                                <input type="text" id="amount" name="amount" class="input-text" required>
+                                <input type="text" id="amount" name="amount" class="input-text" inputmode="decimal"
+                                    autocomplete="off" maxlength="10" placeholder=" " required>
                                 <label for="amount" class="float-label">Montant du bon cadeau</label>
                             </div>
 
                             <div class="input-float-label col-12">
-                                <input type="text" id="gc-mail" name="mail" class="input-text" required>
+                                <input type="email" id="gc-mail" name="mail" class="input-text" autocomplete="email"
+                                    maxlength="100" placeholder=" " required>
                                 <label for="gc-mail" class="float-label">Adresse e-mail</label>
                             </div>
 
                             <div class="input-float-label col-12">
                                 <textarea id="gc-message" name="message" rows="10" class="input-textarea"
-                                    required></textarea>
+                                    maxlength="2000" placeholder=" " required></textarea>
                                 <label for="gc-message" class="float-label">Votre message</label>
                             </div>
 
@@ -544,6 +563,7 @@
                 <div class="flex flex-column gap-1">
                     <div class="flex-1">&copy; 2026 - Tous droits réservés</div>
                     <a href="#" id="privacyLink" class="inverted-link">Politique de confidentialité</a>
+                    <a href="#" id="cookieSettingsLink" class="inverted-link">Gérer les cookies</a>
                 </div>
             </div>
             <div class="flex-1 text-align-center">Site web par Vincent Brodard - Photos par <a
@@ -581,7 +601,7 @@
             <button id="privacyModalCloseBtn" class="modal-close-btn" aria-label="Fermer">&times;</button>
             <div class="privacy-modal-content">
                 <h2 id="privacyModalTitle">Politique de confidentialité</h2>
-                <p class="last-update">Dernière mise à jour : Avril 2026</p>
+                <p class="last-update">Dernière mise à jour : Décembre 2026</p>
 
                 <section>
                     <h3>1. Responsable du traitement</h3>
@@ -589,7 +609,7 @@
                     <address>
                         <strong>Julie Fontaine</strong><br>
                         Énergie du Cœur<br>
-                        1680 Romont, Suisse<br>
+                        1691 Villarimboud, Suisse<br>
                         Contact : via un des formulaires de contact du site
                     </address>
                 </section>
@@ -620,6 +640,8 @@
                         <li>Source du trafic</li>
                     </ul>
                     <p>Ces données sont anonymisées et ne permettent pas de vous identifier personnellement.</p>
+                    <p>Vous pouvez retirer ou modifier votre consentement à tout moment via le lien « Gérer les
+                        cookies » en bas de page. En cas de refus, Google Analytics n'est pas chargé.</p>
                 </section>
 
                 <section>
@@ -681,8 +703,9 @@
         aria-describedby="cookieDesc">
         <div class="cookie-content">
             <p id="cookieDesc">
-                Ce site utilise des cookies pour mesurer l'audience et améliorer votre expérience.
-                En continuant à naviguer, vous acceptez leur utilisation :
+                Avec votre accord, ce site utilise des cookies de mesure d'audience (Google Analytics) pour
+                comprendre sa fréquentation. Aucun cookie publicitaire. Vous pouvez refuser sans aucune
+                conséquence et changer d'avis à tout moment via « Gérer les cookies » en bas de page.
                 <a href="#" id="privacyLinkFromBanner" class="underlined">Politique de confidentialité</a>
             </p>
             <div class="cookie-buttons">

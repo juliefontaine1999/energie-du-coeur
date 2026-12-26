@@ -1,15 +1,17 @@
+// WOFF2 uniquement : supporté par tous les navigateurs actuels.
+// Les deux fichiers sont aussi préchargés dans src/index.html (<link rel="preload">).
+
 @font-face {
     font-family: "Hanken Grotesk";
-    src: local('../assets/fonts/HankenGrotesk-Regular.woff2') format('woff2');
+    src: url('../assets/fonts/HankenGrotesk-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    src: url('../assets/fonts/RoslindaleDisplayNarrow-Light.woff2') format("woff2"),
-        url('../assets/fonts/RoslindaleDisplayNarrow-Light.woff') format("woff");
     font-family: 'RoslindaleDisplayNarrow';
+    src: url('../assets/fonts/RoslindaleDisplayNarrow-Light.woff2') format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;

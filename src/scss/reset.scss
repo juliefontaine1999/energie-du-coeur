@@ -150,3 +150,16 @@ button {
     padding: 0;
     cursor: pointer;
 }
+
+/* Accessibilité : réduit les animations pour les personnes qui l'ont demandé dans leur système
+   (carrousel, défilement doux, menus, modales…). !important car les composants sont déclarés après. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

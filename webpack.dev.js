@@ -1,6 +1,5 @@
 // webpack.dev.js
 const path = require('path')
-const autoprefixer = require('autoprefixer')
 const { merge } = require('webpack-merge')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 
@@ -27,14 +26,7 @@ module.exports = merge(require('./webpack.common'), {
                 use: [
                     MiniCssExtractPlugin.loader,
                     'css-loader',
-                    {
-                        loader: 'postcss-loader',
-                        options: {
-                            postcssOptions: {
-                                plugins: [autoprefixer]
-                            }
-                        }
-                    },
+                    'postcss-loader', // config : postcss.config.js (identique à la prod)
                     'sass-loader'
                 ]
             }

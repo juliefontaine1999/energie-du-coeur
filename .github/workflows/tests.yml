@@ -17,18 +17,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
-          cache-dependency-path: energie-du-coeur/package-lock.json
 
       - name: Install dependencies
-        working-directory: energie-du-coeur
         run: npm ci
 
-      - name: Run unit tests
-        working-directory: energie-du-coeur
-        run: npm run test:unit
+      - name: Lint CSS and run unit tests
+        run: npm test
 
       - name: Build
-        working-directory: energie-du-coeur
         run: npm run build

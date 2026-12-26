@@ -16,6 +16,19 @@ describe('Frontend Validation Functions', () => {
             expect(validateEmail('@domain.com')).toBe(false)
             expect(validateEmail('test@domain')).toBe(false)
         })
+
+        it('should reject the same addresses as the backend', () => {
+            expect(validateEmail('"x"@example.com')).toBe(false)
+            expect(validateEmail('Evil <evil@example.com>')).toBe(false)
+            expect(validateEmail('a@example.com,b@example.com')).toBe(false)
+            expect(validateEmail('a@example.com;b@example.com')).toBe(false)
+            expect(validateEmail('a(comment)@example.com')).toBe(false)
+            expect(validateEmail('a@example.c')).toBe(false)
+        })
+
+        it('should accept surrounding spaces (the value is trimmed before sending)', () => {
+            expect(validateEmail('  test@example.com ')).toBe(true)
+        })
     })
 
     describe('validateRequired', () => {

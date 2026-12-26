@@ -62,6 +62,9 @@ input[type="submit"] {
     justify-self: end;
 }
 
+// L'étiquette remonte dès que le champ a le focus ou contient du texte.
+// On teste :placeholder-shown (champs avec placeholder=" ") et non :valid :
+// avec :valid, une adresse e-mail incomplète faisait redescendre l'étiquette sur le texte saisi.
 .input-float-label {
     position: relative;
 
@@ -80,9 +83,9 @@ input[type="submit"] {
         top: 1.5rem;
     }
 
-    input:valid,
+    input:not(:placeholder-shown),
     input:focus,
-    textarea:valid,
+    textarea:not(:placeholder-shown),
     textarea:focus {
         &~label {
             top: -0.35rem;
@@ -104,9 +107,9 @@ input[type="submit"] {
         }
 
 
-        input:valid,
+        input:not(:placeholder-shown),
         input:focus,
-        textarea:valid,
+        textarea:not(:placeholder-shown),
         textarea:focus {
             &~label {
                 top: -0.5rem;
