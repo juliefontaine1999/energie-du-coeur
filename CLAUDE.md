@@ -21,12 +21,13 @@ Objectifs non négociables pour toute modification : **référencement (SEO), s�
 npm ci                 # installer
 npm run dev            # serveur de dev webpack (http://localhost:8080)
 npm run build          # build de prod dans dist/
-npm run test:unit      # tests Vitest (exécutés en CI)
+npm run test:unit      # tests Vitest
 npm run css-lint       # stylelint sur src/scss/
-npm test               # css-lint + css + test:unit (voir « Dette connue » : le script css est cassé)
+npm test               # css-lint + test:unit (lancé en CI)
 ```
 
-CI : `.github/workflows/tests.yml` (test:unit + build) et `deploy.yml` (build → GitHub Pages sur push `main`).
+CI (Node 24) : `.github/workflows/tests.yml` (`npm test` + build) et `deploy.yml` (build → GitHub Pages sur push `main`).
+PostCSS/autoprefixer : `postcss.config.js`, identique en dev et en prod ; navigateurs ciblés via `browserslist` dans `package.json`.
 `dist/` est généré (par la CI pour le déploiement) et ignoré par git : ne jamais le commiter.
 
 ## Organisation du code
@@ -100,6 +101,4 @@ CI : `.github/workflows/tests.yml` (test:unit + build) et `deploy.yml` (build �
 - Champs email en `type="text"`, pas d'`autocomplete`.
 - JSON-LD : `"telephone": ""` vide (supprimer ou renseigner) ; adresse incohérente avec la politique de confidentialité (Villarimboud 1691 vs Romont 1680).
 - Images JPG non optimisées, sans `width`/`height` ni lazy-loading ; pas de `robots.txt` ni de `sitemap.xml`.
-- `main.js` à la racine = ancien bundle de build : à supprimer.
-- `package.json` : `webpack-merge` utilisé mais non déclaré ; `postcss-scss`/`stylelint-scss` devraient être en `devDependencies` ; `@popperjs/core` inutilisé ; scripts `css`/`css-prefix` pointent vers `css/styles.css` inexistant (fait échouer `npm test`).
-- `tests.yml` utilise `working-directory: energie-du-coeur` alors que le dépôt *est* `energie-du-coeur` → vérifier que la CI fonctionne.
+- Failles `npm audit` dans l'outillage de dev/build uniquement (webpack-dev-server, svgo, html-webpack-plugin) : non livrées sur le site, à résorber via les montées de version majeures.
