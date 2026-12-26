@@ -1,0 +1,109 @@
+# CLAUDE.md — Énergie du Cœur (site vitrine)
+
+Site one-page de **Julie Fontaine – Énergie du Cœur** (Villarimboud, CH) : soins énergétiques, soins énergétiques & accompagnement, tirages de cartes, numérologie, soins à distance, bons cadeaux.
+Production : https://www.energie-du-coeur.ch (GitHub Pages, domaine via `CNAME`).
+Langue du contenu : **français (Suisse)** — `lang="fr"`, `og:locale` `fr_CH`, prix en `CHF 100.-`.
+
+Objectifs non négociables pour toute modification : **référencement (SEO), sécurité, responsive, légèreté, accessibilité, tests verts.**
+
+## Stack
+
+- HTML unique `src/index.html`, rendu par `html-webpack-plugin` (les assets sont référencés via `<%= require('./assets/...') %>`).
+- TypeScript strict (`tsconfig.json`), sans framework. Entrée : `src/js/main.ts`.
+- SCSS maison (pas de Bootstrap) : `src/scss/all.scss` → `variables`, `reset`, `mixins`, `utilities`, `grid`, `fonts`, `components/*`, `custom/custom.scss`.
+- Webpack 5 : `webpack.common.js` + `webpack.dev.js` / `webpack.prod.js` (CSS extrait et minifié, noms hashés).
+- Tests : Vitest + jsdom (`src/**/*.test.ts`). Lint CSS : Stylelint + `stylelint-scss`.
+- Backend des formulaires : projet séparé `../serveur-back-2/mail-form-service` (Express, voir son `CLAUDE.md`), exposé sur `https://server.energie-du-coeur.ch`.
+
+## Commandes
+
+```bash
+npm ci                 # installer
+npm run dev            # serveur de dev webpack (http://localhost:8080)
+npm run build          # build de prod dans dist/
+npm run test:unit      # tests Vitest (exécutés en CI)
+npm run css-lint       # stylelint sur src/scss/
+npm test               # css-lint + css + test:unit (voir « Dette connue » : le script css est cassé)
+```
+
+CI : `.github/workflows/tests.yml` (test:unit + build) et `deploy.yml` (build → GitHub Pages sur push `main`).
+`dist/` est généré (par la CI pour le déploiement) et ignoré par git : ne jamais le commiter.
+
+## Organisation du code
+
+| Fichier | Rôle |
+|---|---|
+| `src/js/main.ts` | Initialise menu, carrousel, formulaires, bannière cookies, modale confidentialité, token CSRF |
+| `src/js/forms.ts` | Validation client + envoi JSON vers `/contact` et `/giftCard` avec en-tête `X-CSRF-Token` |
+| `src/js/forms.test.ts` | Tests des fonctions de validation exportées |
+| `src/js/carousels.ts`, `menu.ts`, `modal.ts`, `privacy.ts`, `cookies.ts` | Composants UI |
+| `src/scss/variables.scss` | Breakpoints, espacements, couleurs, typo — **source unique des design tokens** |
+| `src/scss/mixins.scss` | `respond-to`, `respond-to-max`, `make-responsive`, utilitaires d'espacement |
+| `src/assets/` | Images et polices (licence Roslindale : voir `FONTS.md`, ne pas redistribuer) |
+
+## Règles de travail
+
+1. **Les tests doivent passer** : lancer `npm run test:unit` et `npm run build` avant de considérer une tâche terminée. Toute nouvelle logique TS (validation, calcul, parsing) est exportée en fonction pure et testée dans un `*.test.ts` voisin.
+2. Garder le front et le backend **synchronisés** : mêmes noms de champs, mêmes règles de validation (longueurs min/max, email), mêmes clés de prestations.
+3. Ne pas ajouter de dépendance runtime sans nécessité forte ; préférer du TS natif. Les outils de build vont dans `devDependencies`.
+4. Réutiliser les utilitaires existants (`flex`, `gap-comp`, `gap-block`, `col-*`, `md:`/`lg:` responsive, `px-5`…) et les variables SCSS au lieu de valeurs en dur.
+5. Pas de commit/push automatique (l'utilisateur s'en charge).
+
+## SEO
+
+- Une seule `<h1>`, hiérarchie `h2`/`h3` cohérente, balises sémantiques (`header`, `nav`, `main`, `section[aria-labelledby]`, `article`, `footer`).
+- `<title>` ≤ ~60 caractères et `meta description` ≤ ~155 caractères, contenant prestations + localité.
+- Garder **synchronisés** : `title`, `meta description`, Open Graph, Twitter Card, `canonical` et le **JSON-LD `LocalBusiness`** (nom, adresse, prestations, prix). Toute modification de prestation/prix se reporte aussi dans le JSON-LD.
+- Chaque image a un `alt` descriptif en français (ou `alt=""` + `aria-hidden="true"` si décorative).
+- Fournir et maintenir `robots.txt` et `sitemap.xml` copiés dans `dist/` (actuellement absents).
+- `og:image` doit être une URL absolue d'une image ≥ 1200×630.
+- Ne pas réintroduire de balises obsolètes (`meta keywords`, `X-UA-Compatible`) — à supprimer.
+
+## Sécurité
+
+- La **CSP** est définie en `<meta http-equiv>` dans `src/index.html` (GitHub Pages ne permet pas d'en-têtes HTTP). Toute nouvelle ressource externe (script, font, image, endpoint) impose de mettre à jour la CSP **au plus juste** (domaine précis, jamais `*` ni `'unsafe-inline'`/`'unsafe-eval'`).
+- Ajouter à la CSP : `object-src 'none'; base-uri 'self'; form-action 'self'` (les directives `frame-ancestors`/`report-uri` ne fonctionnent pas en meta).
+- **Aucun JS ni CSS inline** : pas d'attribut `style=`, pas de `onclick=`, pas de `<script>` inline (sauf JSON-LD, non exécuté), pas de `innerHTML` avec du contenu dynamique → utiliser `textContent` / création de nœuds.
+- Liens `target="_blank"` : toujours `rel="noopener noreferrer"`.
+- Formulaires : validation client (UX) **et** serveur (sécurité) ; garder le champ honeypot `energy` (classe `unreachable`, `tabindex="-1"`, `autocomplete="off"`, `aria-hidden="true"`) et l'en-tête `X-CSRF-Token`.
+- Aucun secret dans le dépôt front (tout ce qui est ici est public). Les identifiants d'analytics sont publics par nature.
+- Analytics (Google Analytics) **uniquement après consentement** explicite ; refus = aucun script tiers chargé.
+
+## Responsive & accessibilité
+
+- Mobile-first : styles de base pour mobile, puis `@include respond-to(md|lg|…)` ou classes `md:`/`lg:`. Breakpoints : xs 0, sm 576, md 768, lg 992, xl 1200, xxl 1400.
+- Tester à 320 px, 375 px, 768 px, 1024 px, 1440 px : pas de scroll horizontal, cibles tactiles ≥ 44 px.
+- Inputs : `type` adapté (`email`, `number`/`inputmode="decimal"` pour le montant), `autocomplete` (`given-name`, `family-name`, `email`), `label` associé, erreurs avec `aria-invalid` + `role="alert"` (déjà en place dans `forms.ts`).
+- Contraste WCAG AA, focus visible, navigation clavier (menu, carrousel, modales : `Escape`, piège de focus, retour du focus).
+- Respecter `prefers-reduced-motion` pour le carrousel et les animations.
+
+## Performance (site léger)
+
+- Budget indicatif : JS < 30 kB gzip, CSS < 20 kB gzip, poids total page < 1 MB au premier chargement.
+- Images : exporter en **WebP/AVIF** (JPG en fallback via `<picture>`), dimensionnées à l'affichage réel, avec `width`/`height` (évite le CLS), `loading="lazy"` + `decoding="async"` sous la ligne de flottaison ; la photo de profil (LCP) en `fetchpriority="high"` sans lazy.
+- Polices : WOFF2 seulement, `font-display: swap`, précharger la police des titres si elle bloque le LCP ; limiter les graisses.
+- Pas de bibliothèque lourde pour des besoins simples (carrousel, modale, menu sont faits maison).
+- Vérifier avec Lighthouse (objectif ≥ 95 sur Performance, Accessibilité, Bonnes pratiques, SEO).
+
+## Checklist : ajouter/modifier une prestation ou un prix
+
+1. Carte `article.prestation-card` dans `src/index.html` (image + `alt`, titre, texte, prix `CHF xx.-/durée`).
+2. Entrée dans le JSON-LD `hasOfferCatalog` (nom, description, `price`, `priceCurrency`).
+3. Case à cocher dans `#services` du formulaire de rendez-vous + champ dans `AppointmentFormPayload` et `submitAppointmentRequestForm` (`src/js/forms.ts`).
+4. Backend : `ContactFormData`, `validateContactForm` (au moins une prestation), `sendOwnerEmail` (`mail-form-service/src/validation.ts`, `email.ts`) + tests.
+5. Image optimisée dans `src/assets/images/`.
+6. `npm run test:unit && npm run build` (front) et `npm test && npm run build` (backend).
+
+## Dette connue (à corriger en priorité)
+
+- **CSP vs code** : l'attribut `style="border: none; padding: 0;"` du `fieldset#services` est bloqué par `style-src 'self'` → déplacer en classe SCSS.
+- **Google Analytics cassé par la CSP** : `cookies.ts` injecte un script via `innerHTML` (bloqué) et charge `googletagmanager.com` (non autorisé). Initialiser `gtag` dans un module TS et autoriser précisément `https://www.googletagmanager.com` (script-src) et `https://*.google-analytics.com` (connect-src/img-src). Le texte de la bannière (« en continuant à naviguer, vous acceptez ») n'est pas un consentement valide : à reformuler.
+- **Police Hanken Grotesk jamais chargée** : `src: local('../assets/...')` dans `fonts.scss` → remplacer par `url(...)`.
+- `modal.ts` utilise `innerHTML` (contenu statique) → passer à des nœuds/`textContent`.
+- Lien de localisation (Google Maps) en `target="_blank"` sans `rel="noopener noreferrer"`.
+- Champs email en `type="text"`, pas d'`autocomplete`.
+- JSON-LD : `"telephone": ""` vide (supprimer ou renseigner) ; adresse incohérente avec la politique de confidentialité (Villarimboud 1691 vs Romont 1680).
+- Images JPG non optimisées, sans `width`/`height` ni lazy-loading ; pas de `robots.txt` ni de `sitemap.xml`.
+- `main.js` à la racine = ancien bundle de build : à supprimer.
+- `package.json` : `webpack-merge` utilisé mais non déclaré ; `postcss-scss`/`stylelint-scss` devraient être en `devDependencies` ; `@popperjs/core` inutilisé ; scripts `css`/`css-prefix` pointent vers `css/styles.css` inexistant (fait échouer `npm test`).
+- `tests.yml` utilise `working-directory: energie-du-coeur` alors que le dépôt *est* `energie-du-coeur` → vérifier que la CI fonctionne.
