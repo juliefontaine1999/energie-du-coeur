@@ -81,7 +81,7 @@ CI : `.github/workflows/tests.yml` (test:unit + build) et `deploy.yml` (build �
 
 - Budget indicatif : JS < 30 kB gzip, CSS < 20 kB gzip, poids total page < 1 MB au premier chargement.
 - Images : exporter en **WebP/AVIF** (JPG en fallback via `<picture>`), dimensionnées à l'affichage réel, avec `width`/`height` (évite le CLS), `loading="lazy"` + `decoding="async"` sous la ligne de flottaison ; la photo de profil (LCP) en `fetchpriority="high"` sans lazy.
-- Polices : WOFF2 seulement, `font-display: swap`, précharger la police des titres si elle bloque le LCP ; limiter les graisses.
+- Polices : WOFF2 seulement, `font-display: swap`, déclarées dans `src/scss/fonts.scss` avec `url(...)` (jamais `local(...)` pour un fichier du projet) et préchargées dans `src/index.html` (`<link rel="preload" as="font" crossorigin>`) ; toute nouvelle police suit le même schéma. Limiter les graisses.
 - Pas de bibliothèque lourde pour des besoins simples (carrousel, modale, menu sont faits maison).
 - Vérifier avec Lighthouse (objectif ≥ 95 sur Performance, Accessibilité, Bonnes pratiques, SEO).
 
@@ -96,7 +96,7 @@ CI : `.github/workflows/tests.yml` (test:unit + build) et `deploy.yml` (build �
 
 ## Dette connue (à corriger en priorité)
 
-- **Police Hanken Grotesk jamais chargée** : `src: local('../assets/...')` dans `fonts.scss` → remplacer par `url(...)`.
+- Hanken Grotesk n'existe qu'en Regular : les textes `.bold` / `font-weight: 600` sont en faux gras (synthétisé par le navigateur) → ajouter le fichier WOFF2 de la graisse utilisée (licence OFL) si le rendu ne convient pas.
 - Champs email en `type="text"`, pas d'`autocomplete`.
 - JSON-LD : `"telephone": ""` vide (supprimer ou renseigner) ; adresse incohérente avec la politique de confidentialité (Villarimboud 1691 vs Romont 1680).
 - Images JPG non optimisées, sans `width`/`height` ni lazy-loading ; pas de `robots.txt` ni de `sitemap.xml`.
