@@ -17,9 +17,11 @@ export async function initCsrfToken(): Promise<void> {
     }
 }
 
+const EMAIL_FORBIDDEN = String.raw`\s@"<>(),;:\\\[\]`;
+const EMAIL_REGEX = new RegExp(`^[^${EMAIL_FORBIDDEN}]+@[^${EMAIL_FORBIDDEN}]+\\.[^${EMAIL_FORBIDDEN}]{2,}$`);
+
 export function validateEmail(email: string): boolean {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
+    return EMAIL_REGEX.test(email.trim());
 }
 
 export function validateRequired(value: string): boolean {
@@ -158,10 +160,10 @@ async function submitAppointmentRequestForm(
     const remoteCareChbx = form.querySelector<HTMLInputElement>('#remoteCareChbx')
 
     const payload: AppointmentFormPayload = {
-        firstname: String(formData.get('firstname') ?? ''),
-        lastname: String(formData.get('lastname') ?? ''),
-        mail: String(formData.get('mail') ?? ''),
-        message: String(formData.get('message') ?? ''),
+        firstname: String(formData.get('firstname') ?? '').trim(),
+        lastname: String(formData.get('lastname') ?? '').trim(),
+        mail: String(formData.get('mail') ?? '').trim(),
+        message: String(formData.get('message') ?? '').trim(),
         energeticCare: energeticCareChbx?.checked ?? false,
         energeticCareWithFollowUp: energeticCareWithFollowUpChbx?.checked ?? false,
         cardDrawing: cardDrawingChbx?.checked ?? false,
@@ -239,11 +241,11 @@ async function submitGiftCardRequestForm(
     const formData = new FormData(form)
 
     const payload: GiftCardFormPayload = {
-        firstname: String(formData.get('firstname') ?? ''),
-        lastname: String(formData.get('lastname') ?? ''),
-        amount: String(formData.get('amount') ?? ''),
-        mail: String(formData.get('mail') ?? ''),
-        message: String(formData.get('message') ?? ''),
+        firstname: String(formData.get('firstname') ?? '').trim(),
+        lastname: String(formData.get('lastname') ?? '').trim(),
+        amount: String(formData.get('amount') ?? '').trim(),
+        mail: String(formData.get('mail') ?? '').trim(),
+        message: String(formData.get('message') ?? '').trim(),
         energy: String(formData.get('energy') ?? '')
     }
 

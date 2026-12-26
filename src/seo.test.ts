@@ -66,6 +66,36 @@ describe('SEO', () => {
     })
 })
 
+describe('Forms markup', () => {
+    it('lets the custom validation handle errors (novalidate)', () => {
+        expect(doc.querySelector('#appointmentForm')!.hasAttribute('novalidate')).toBe(true)
+        expect(doc.querySelector('#giftCardForm')!.hasAttribute('novalidate')).toBe(true)
+    })
+
+    it('gives every floating-label field a blank placeholder (needed by the CSS)', () => {
+        doc.querySelectorAll('.input-float-label input, .input-float-label textarea').forEach(field => {
+            expect(field.getAttribute('placeholder')).toBe(' ')
+        })
+    })
+
+    it.each([
+        ['#firstname', 'text', 'given-name'],
+        ['#lastname', 'text', 'family-name'],
+        ['#mail', 'email', 'email'],
+        ['#gc-firstname', 'text', 'given-name'],
+        ['#gc-lastname', 'text', 'family-name'],
+        ['#gc-mail', 'email', 'email'],
+    ])('%s has type="%s" and autocomplete="%s"', (selector, type, autocomplete) => {
+        const input = doc.querySelector(selector)!
+        expect(input.getAttribute('type')).toBe(type)
+        expect(input.getAttribute('autocomplete')).toBe(autocomplete)
+    })
+
+    it('shows a numeric keyboard for the gift card amount', () => {
+        expect(doc.querySelector('#amount')!.getAttribute('inputmode')).toBe('decimal')
+    })
+})
+
 describe('robots.txt & sitemap.xml', () => {
     it('references the sitemap and lists the canonical URL', () => {
         const robots = readFileSync(resolve(__dirname, 'public/robots.txt'), 'utf-8')

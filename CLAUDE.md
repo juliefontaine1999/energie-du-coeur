@@ -77,9 +77,10 @@ PostCSS/autoprefixer : `postcss.config.js`, identique en dev et en prod ; naviga
 
 - Mobile-first : styles de base pour mobile, puis `@include respond-to(md|lg|…)` ou classes `md:`/`lg:`. Breakpoints : xs 0, sm 576, md 768, lg 992, xl 1200, xxl 1400.
 - Tester à 320 px, 375 px, 768 px, 1024 px, 1440 px : pas de scroll horizontal, cibles tactiles ≥ 44 px.
-- Inputs : `type` adapté (`email`, `number`/`inputmode="decimal"` pour le montant), `autocomplete` (`given-name`, `family-name`, `email`), `label` associé, erreurs avec `aria-invalid` + `role="alert"` (déjà en place dans `forms.ts`).
+- Inputs : `type` adapté (`email`, `inputmode="decimal"` pour le montant), `autocomplete` (`given-name`, `family-name`, `email`), `maxlength` aligné sur le backend, `label` associé, erreurs avec `aria-invalid` + `role="alert"` (`forms.ts`). Les formulaires sont en `novalidate` : la validation est faite par `forms.ts` (messages en français), avec la même règle e-mail que le backend.
+- Étiquettes flottantes (`.input-float-label`) : chaque champ doit avoir `placeholder=" "` ; le CSS s'appuie sur `:not(:placeholder-shown)`, jamais sur `:valid`.
 - Contraste WCAG AA, focus visible, navigation clavier (menu, carrousel, modales : `Escape`, piège de focus, retour du focus).
-- Respecter `prefers-reduced-motion` pour le carrousel et les animations.
+- `prefers-reduced-motion` est géré globalement dans `reset.scss` (animations, transitions et défilement doux désactivés) : ne pas le contourner dans les composants.
 
 ## Performance (site léger)
 
@@ -101,7 +102,6 @@ PostCSS/autoprefixer : `postcss.config.js`, identique en dev et en prod ; naviga
 ## Dette connue (à corriger en priorité)
 
 - Hanken Grotesk n'existe qu'en Regular : les textes `.bold` / `font-weight: 600` sont en faux gras (synthétisé par le navigateur) → ajouter le fichier WOFF2 de la graisse utilisée (licence OFL) si le rendu ne convient pas.
-- Champs email en `type="text"`, pas d'`autocomplete`.
 - Images JPG non optimisées, sans `width`/`height` ni lazy-loading.
 - `og:image` = logo carré 788×788 (carte Twitter `summary`) : créer une image de partage 1200×630 pour un meilleur aperçu sur les réseaux.
 - `<title>` (~83 caractères) tronqué par Google vers 60 ; `<h1>` « Bienvenue » sans mot-clé : à retravailler avec la cliente.

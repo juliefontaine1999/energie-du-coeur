@@ -409,14 +409,16 @@
                             Réserver par e-mail
                         </h3>
 
-                        <form id="appointmentForm" class="form-fields grid gap-comp"
+                        <form id="appointmentForm" class="form-fields grid gap-comp" novalidate
                             aria-label="Formulaire de réservation par e-mail">
                             <div class="input-float-label col-12 lg:col-6">
-                                <input type="text" id="firstname" name="firstname" class="input-text" required>
+                                <input type="text" id="firstname" name="firstname" class="input-text" autocomplete="given-name"
+                                    maxlength="100" placeholder=" " required>
                                 <label for="firstname" class="float-label">Prénom</label>
                             </div>
                             <div class="input-float-label col-12 lg:col-6">
-                                <input type="text" id="lastname" name="lastname" class="input-text" required>
+                                <input type="text" id="lastname" name="lastname" class="input-text" autocomplete="family-name"
+                                    maxlength="100" placeholder=" " required>
                                 <label for="lastname" class="float-label">Nom</label>
                             </div>
 
@@ -452,13 +454,14 @@
                             </fieldset>
 
                             <div class="input-float-label col-12">
-                                <input type="text" id="mail" name="mail" class="input-text" required>
+                                <input type="email" id="mail" name="mail" class="input-text" autocomplete="email"
+                                    maxlength="100" placeholder=" " required>
                                 <label for="mail" class="float-label">Adresse e-mail</label>
                             </div>
 
                             <div class="input-float-label col-12">
                                 <textarea id="message" name="message" rows="10" class="input-textarea"
-                                    required></textarea>
+                                    maxlength="2000" placeholder=" " required></textarea>
                                 <label for="message" class="float-label">Votre message</label>
                             </div>
 
@@ -500,30 +503,34 @@
                         </p>
                     </div>
                     <div class="flex-1 flex flex-column gap-comp">
-                        <form id="giftCardForm" class="form-fields grid gap-comp"
+                        <form id="giftCardForm" class="form-fields grid gap-comp" novalidate
                             aria-label="Formulaire de commande de bon cadeau">
                             <div class="input-float-label col-12 md:col-6">
-                                <input type="text" id="gc-firstname" name="firstname" class="input-text" required>
+                                <input type="text" id="gc-firstname" name="firstname" class="input-text"
+                                    autocomplete="given-name" maxlength="100" placeholder=" " required>
                                 <label for="gc-firstname" class="float-label">Prénom</label>
                             </div>
                             <div class="input-float-label col-12 md:col-6">
-                                <input type="text" id="gc-lastname" name="lastname" class="input-text" required>
+                                <input type="text" id="gc-lastname" name="lastname" class="input-text"
+                                    autocomplete="family-name" maxlength="100" placeholder=" " required>
                                 <label for="gc-lastname" class="float-label">Nom</label>
                             </div>
 
                             <div class="input-float-label col-12">
-                                <input type="text" id="amount" name="amount" class="input-text" required>
+                                <input type="text" id="amount" name="amount" class="input-text" inputmode="decimal"
+                                    autocomplete="off" maxlength="10" placeholder=" " required>
                                 <label for="amount" class="float-label">Montant du bon cadeau</label>
                             </div>
 
                             <div class="input-float-label col-12">
-                                <input type="text" id="gc-mail" name="mail" class="input-text" required>
+                                <input type="email" id="gc-mail" name="mail" class="input-text" autocomplete="email"
+                                    maxlength="100" placeholder=" " required>
                                 <label for="gc-mail" class="float-label">Adresse e-mail</label>
                             </div>
 
                             <div class="input-float-label col-12">
                                 <textarea id="gc-message" name="message" rows="10" class="input-textarea"
-                                    required></textarea>
+                                    maxlength="2000" placeholder=" " required></textarea>
                                 <label for="gc-message" class="float-label">Votre message</label>
                             </div>
 
