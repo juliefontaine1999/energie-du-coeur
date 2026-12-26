@@ -62,12 +62,12 @@ CI : `.github/workflows/tests.yml` (test:unit + build) et `deploy.yml` (build �
 ## Sécurité
 
 - La **CSP** est définie en `<meta http-equiv>` dans `src/index.html` (GitHub Pages ne permet pas d'en-têtes HTTP). Toute nouvelle ressource externe (script, font, image, endpoint) impose de mettre à jour la CSP **au plus juste** (domaine précis, jamais `*` ni `'unsafe-inline'`/`'unsafe-eval'`).
-- Ajouter à la CSP : `object-src 'none'; base-uri 'self'; form-action 'self'` (les directives `frame-ancestors`/`report-uri` ne fonctionnent pas en meta).
+- La CSP contient `object-src 'none'; base-uri 'self'; form-action 'self'` : les conserver (les directives `frame-ancestors`/`report-uri` ne fonctionnent pas en meta). Ne **pas** ajouter `upgrade-insecure-requests` : cela casse le serveur de dev ouvert via une IP du réseau local (CSS/JS réécrits en https), et GitHub Pages force déjà le HTTPS en prod.
 - **Aucun JS ni CSS inline** : pas d'attribut `style=`, pas de `onclick=`, pas de `<script>` inline (sauf JSON-LD, non exécuté), pas de `innerHTML` avec du contenu dynamique → utiliser `textContent` / création de nœuds.
 - Liens `target="_blank"` : toujours `rel="noopener noreferrer"`.
 - Formulaires : validation client (UX) **et** serveur (sécurité) ; garder le champ honeypot `energy` (classe `unreachable`, `tabindex="-1"`, `autocomplete="off"`, `aria-hidden="true"`) et l'en-tête `X-CSRF-Token`.
 - Aucun secret dans le dépôt front (tout ce qui est ici est public). Les identifiants d'analytics sont publics par nature.
-- Analytics (Google Analytics) **uniquement après consentement** explicite ; refus = aucun script tiers chargé.
+- Analytics (Google Analytics 4, `src/js/cookies.ts`) **uniquement après consentement** explicite ; refus = aucun script tiers chargé. `gtag` est défini dans le module TS (aucun script inline) ; la CSP n'autorise que `www.googletagmanager.com` (script) et `*.google-analytics.com` / `*.analytics.google.com` / `*.googletagmanager.com` (img/connect). Le lien « Gérer les cookies » du footer rouvre la bannière ; un refus après acceptation révoque le consentement et supprime les cookies `_ga*`.
 
 ## Responsive & accessibilité
 
@@ -96,11 +96,7 @@ CI : `.github/workflows/tests.yml` (test:unit + build) et `deploy.yml` (build �
 
 ## Dette connue (à corriger en priorité)
 
-- **CSP vs code** : l'attribut `style="border: none; padding: 0;"` du `fieldset#services` est bloqué par `style-src 'self'` → déplacer en classe SCSS.
-- **Google Analytics cassé par la CSP** : `cookies.ts` injecte un script via `innerHTML` (bloqué) et charge `googletagmanager.com` (non autorisé). Initialiser `gtag` dans un module TS et autoriser précisément `https://www.googletagmanager.com` (script-src) et `https://*.google-analytics.com` (connect-src/img-src). Le texte de la bannière (« en continuant à naviguer, vous acceptez ») n'est pas un consentement valide : à reformuler.
 - **Police Hanken Grotesk jamais chargée** : `src: local('../assets/...')` dans `fonts.scss` → remplacer par `url(...)`.
-- `modal.ts` utilise `innerHTML` (contenu statique) → passer à des nœuds/`textContent`.
-- Lien de localisation (Google Maps) en `target="_blank"` sans `rel="noopener noreferrer"`.
 - Champs email en `type="text"`, pas d'`autocomplete`.
 - JSON-LD : `"telephone": ""` vide (supprimer ou renseigner) ; adresse incohérente avec la politique de confidentialité (Villarimboud 1691 vs Romont 1680).
 - Images JPG non optimisées, sans `width`/`height` ni lazy-loading ; pas de `robots.txt` ni de `sitemap.xml`.

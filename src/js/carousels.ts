@@ -79,7 +79,7 @@ export class Carousel {
     }
 
     private createDots(): void {
-        this.dotsContainer.innerHTML = ''
+        this.dotsContainer.replaceChildren()
         this.dots = []
 
         const numDots = this.maxIndex + 1

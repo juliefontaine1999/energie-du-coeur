@@ -23,10 +23,11 @@ export class ConfirmationModal {
         if (type === 'success') {
             this.modal.className = 'modal success'
             this.title.textContent = 'Message envoyé !'
-            this.message.innerHTML = `
-        Merci pour votre message.<br>
-        Je vous répondrai dans les plus brefs délais.
-      `
+            this.message.replaceChildren(
+                'Merci pour votre message.',
+                document.createElement('br'),
+                'Je vous répondrai dans les plus brefs délais.'
+            )
         }
 
         if (type === 'error') {

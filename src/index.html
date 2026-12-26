@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-elem 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://server.energie-du-coeur.ch;">
+        content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; style-src-elem 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://server.energie-du-coeur.ch https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
         content="Soins énergétiques, numérologie et tirages de cartes à Villarimboud. Julie Fontaine vous accompagne avec douceur pour retrouver équilibre, clarté et sérénité.">
@@ -176,7 +176,7 @@
                             sereinement, avec authenticité et respect.
                         </p>
                     </div>
-                    <a href="https://share.google/cphpNYLjFwctUgCY6" target="_blank"
+                    <a href="https://share.google/cphpNYLjFwctUgCY6" target="_blank" rel="noopener noreferrer"
                         class="flex justify-center align-center gap-3 pt-3">
                         <img src="<%= require('./assets/images/localisation icon.svg') %>" alt="" aria-hidden="true">
                         <div id="locationText">1691 Villarimboud</div>
@@ -414,7 +414,7 @@
                                 <label for="lastname" class="float-label">Nom</label>
                             </div>
 
-                            <fieldset id="services" class="col-12 grid gap-3" style="border: none; padding: 0;">
+                            <fieldset id="services" class="col-12 grid gap-3">
                                 <legend class="sr-only checkboxes-main-label">Types de prestations souhaitées</legend>
                                 <div class="col-12 lg:col-6 flex align-center gap-2">
                                     <input type="checkbox" id="energeticCareChbx" name="energeticCareChbx"
@@ -544,6 +544,7 @@
                 <div class="flex flex-column gap-1">
                     <div class="flex-1">&copy; 2026 - Tous droits réservés</div>
                     <a href="#" id="privacyLink" class="inverted-link">Politique de confidentialité</a>
+                    <a href="#" id="cookieSettingsLink" class="inverted-link">Gérer les cookies</a>
                 </div>
             </div>
             <div class="flex-1 text-align-center">Site web par Vincent Brodard - Photos par <a
@@ -581,7 +582,7 @@
             <button id="privacyModalCloseBtn" class="modal-close-btn" aria-label="Fermer">&times;</button>
             <div class="privacy-modal-content">
                 <h2 id="privacyModalTitle">Politique de confidentialité</h2>
-                <p class="last-update">Dernière mise à jour : Avril 2026</p>
+                <p class="last-update">Dernière mise à jour : Décembre 2026</p>
 
                 <section>
                     <h3>1. Responsable du traitement</h3>
@@ -620,6 +621,8 @@
                         <li>Source du trafic</li>
                     </ul>
                     <p>Ces données sont anonymisées et ne permettent pas de vous identifier personnellement.</p>
+                    <p>Vous pouvez retirer ou modifier votre consentement à tout moment via le lien « Gérer les
+                        cookies » en bas de page. En cas de refus, Google Analytics n'est pas chargé.</p>
                 </section>
 
                 <section>
@@ -681,8 +684,9 @@
         aria-describedby="cookieDesc">
         <div class="cookie-content">
             <p id="cookieDesc">
-                Ce site utilise des cookies pour mesurer l'audience et améliorer votre expérience.
-                En continuant à naviguer, vous acceptez leur utilisation :
+                Avec votre accord, ce site utilise des cookies de mesure d'audience (Google Analytics) pour
+                comprendre sa fréquentation. Aucun cookie publicitaire. Vous pouvez refuser sans aucune
+                conséquence et changer d'avis à tout moment via « Gérer les cookies » en bas de page.
                 <a href="#" id="privacyLinkFromBanner" class="underlined">Politique de confidentialité</a>
             </p>
             <div class="cookie-buttons">
