@@ -25,6 +25,24 @@ describe('SEO', () => {
         expect(jsonLd.address).toMatchObject({ addressLocality: 'Villarimboud', postalCode: '1691', addressCountry: 'CH' })
     })
 
+    it('announces the real opening hours (Wed & Fri 8-18, Sat 9-16)', () => {
+        expect(jsonLd).not.toHaveProperty('openingHours')
+        expect(jsonLd.openingHoursSpecification).toEqual([
+            {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['https://schema.org/Wednesday', 'https://schema.org/Friday'],
+                opens: '08:00',
+                closes: '18:00',
+            },
+            {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: 'https://schema.org/Saturday',
+                opens: '09:00',
+                closes: '16:00',
+            },
+        ])
+    })
+
     it('uses the same canonical URL everywhere', () => {
         const canonical = doc.querySelector('link[rel="canonical"]')!.getAttribute('href')
         expect(canonical).toBe('https://energie-du-coeur.ch/')

@@ -65,7 +65,20 @@
             "latitude": "46.7383967",
             "longitude": "6.9629827"
         },
-        "openingHours": "Mo-Fr 09:00-18:00",
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["https://schema.org/Wednesday", "https://schema.org/Friday"],
+                "opens": "08:00",
+                "closes": "18:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "https://schema.org/Saturday",
+                "opens": "09:00",
+                "closes": "16:00"
+            }
+        ],
         "priceRange": "CHF 60 - 150",
         "image": "https://energie-du-coeur.ch/<%= require('./assets/images/energie-du-coeur-logo.jpg') %>",
         "sameAs": [
