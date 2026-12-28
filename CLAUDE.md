@@ -1,7 +1,7 @@
 # CLAUDE.md — Énergie du Cœur (site vitrine)
 
 Site one-page de **Julie Fontaine – Énergie du Cœur** (Villarimboud, CH) : soins énergétiques, soins énergétiques & accompagnement, tirages de cartes, numérologie, soins à distance, bons cadeaux.
-Production : https://www.energie-du-coeur.ch (GitHub Pages, domaine via `CNAME`).
+Production : https://energie-du-coeur.ch (GitHub Pages, domaine via `CNAME`).
 Langue du contenu : **français (Suisse)** — `lang="fr"`, `og:locale` `fr_CH`, prix en `CHF 100.-`.
 
 Objectifs non négociables pour toute modification : **référencement (SEO), sécurité, responsive, légèreté, accessibilité, tests verts.**
@@ -57,7 +57,7 @@ PostCSS/autoprefixer : `postcss.config.js`, identique en dev et en prod ; naviga
 - Garder **synchronisés** : `title`, `meta description`, Open Graph, Twitter Card, `canonical` et le **JSON-LD `LocalBusiness`** (nom, adresse, prestations, prix). Toute modification de prestation/prix se reporte aussi dans le JSON-LD.
 - Chaque image a un `alt` descriptif en français (ou `alt=""` + `aria-hidden="true"` si décorative).
 - `robots.txt` et `sitemap.xml` vivent dans `src/public/` (copiés à la racine de `dist/` par `copy-webpack-plugin`) ; mettre à jour `<lastmod>` du sitemap lors d'un changement de contenu notable.
-- URL canonique unique : `https://www.energie-du-coeur.ch/` (avec `/` final) pour `canonical`, `og:url`, `twitter:url`, JSON-LD et sitemap.
+- URL canonique unique : `https://energie-du-coeur.ch/` (**sans `www`**, avec `/` final) pour `canonical`, `og:url`, `twitter:url`, JSON-LD, sitemap et `robots.txt`. Elle doit correspondre au domaine de `CNAME` : GitHub Pages redirige (301) le `www` vers celui-ci.
 - **Aucun numéro de téléphone** sur le site ni dans le JSON-LD (choix de la cliente : éviter le spam). Adresse publique : 1691 Villarimboud.
 - `og:image` : URL absolue + `og:image:width/height/alt` à jour.
 - Ne pas réintroduire de balises obsolètes (`meta keywords`, `X-UA-Compatible`).

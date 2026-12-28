@@ -27,7 +27,7 @@ describe('SEO', () => {
 
     it('uses the same canonical URL everywhere', () => {
         const canonical = doc.querySelector('link[rel="canonical"]')!.getAttribute('href')
-        expect(canonical).toBe('https://www.energie-du-coeur.ch/')
+        expect(canonical).toBe('https://energie-du-coeur.ch/')
         expect(meta('meta[property="og:url"]')).toBe(canonical)
         expect(meta('meta[name="twitter:url"]')).toBe(canonical)
         expect(jsonLd.url).toBe(canonical)
@@ -125,9 +125,9 @@ describe('Images performance', () => {
 describe('robots.txt & sitemap.xml', () => {
     it('references the sitemap and lists the canonical URL', () => {
         const robots = readFileSync(resolve(__dirname, 'public/robots.txt'), 'utf-8')
-        expect(robots).toContain('Sitemap: https://www.energie-du-coeur.ch/sitemap.xml')
+        expect(robots).toContain('Sitemap: https://energie-du-coeur.ch/sitemap.xml')
 
         const sitemap = readFileSync(resolve(__dirname, 'public/sitemap.xml'), 'utf-8')
-        expect(sitemap).toContain('<loc>https://www.energie-du-coeur.ch/</loc>')
+        expect(sitemap).toContain('<loc>https://energie-du-coeur.ch/</loc>')
     })
 })

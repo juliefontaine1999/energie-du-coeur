@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.energie-du-coeur.ch/sitemap.xml
+Sitemap: https://energie-du-coeur.ch/sitemap.xml
